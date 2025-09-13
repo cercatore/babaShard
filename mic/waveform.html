@@ -1,0 +1,52 @@
+<style>
+    img {
+        max-width: 100%;
+        height: auto;
+        width:42px;
+    }
+    .mic_animation {
+         animation: fadeLoop 1.3s linear infinite;
+    }
+    @keyframes fadeLoop {
+        20%   { opacity: 1; }
+        50% { opacity: 0; }
+        80% { opacity: 1; }
+        }
+   .new_recording {
+  width: 100px;
+  height: 100px; /* uguale a width → cerchio perfetto */
+  border: 2px solid #000;
+  border-radius: 50%;
+  background-color: transparent;
+display: flex;
+  align-items: center;   /* centra verticalmente */
+  justify-content: center; /* centra orizzontalmente */
+
+  font-size: 48px; /* dimensione icona */
+  color: #000;     /* colore icona */
+}
+</style>
+<div class="container text-white" ng-init="counter = 0">
+    <button ng-click="startMic()" class="btn btn-success"><i class="fa fa-play"></i> Start Mic</button>
+    
+    <button class="btn btn-danger" ng-click="stopMic()"><i class="fa fa-square"></i> Stop Mic</button>
+
+    <br/>
+    
+    <canvas audio-visualizer rawdata="rawdata"></canvas>
+   
+    <div class="bg-dark text-light p-2 fixed-bottom row border-md-0 border-top">
+        <div class="col-8"></div>
+        <h4 class="col-2">actual: {{real_sample_rate}}</h4>
+    </div>
+   
+   
+    <h4>{{translated_text}}. testuwiiwioeoeieieio</h4>
+    <div class="mic_animation" ng-if="pulse_mic">
+        <img class="img-fluid" src="images/mic_loading.png">
+    </div>
+    <div class="new_recording fixed-bottom bg-danger"><i class="fa fa-plus"></i></div>
+
+    <button class="btn btn-primary-outline" ng-click="openMp3Blob()">play play</button>
+    </div>
+    

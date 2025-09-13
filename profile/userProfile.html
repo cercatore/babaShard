@@ -1,0 +1,60 @@
+<style>
+    .img {
+        width:160px;
+    }
+    .inline-label{
+        padding:10px 0;
+        background-color:#444;
+    }
+</style>
+<div class="bg-light">
+<form role="form" name="myForm">
+<div class="container text-center mt-5">
+    <h2 class="my-4">Edit Profile</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <!-- Switch 1: Enter or Button -->
+            <div class="form-check form-switch d-flex justify-content-between align-items-center mb-3">
+                <label class="form-check-label" for="enter-button">Enter or button to Invio</label>
+                <input class="form-check-input" type="checkbox" id="enter-button" ng-model="formData.enterOrButton">
+            </div>
+
+            <!-- Switch 2: Skip Hints -->
+            <div class="form-check form-switch d-flex justify-content-between align-items-center mb-3">
+                <label class="form-check-label" for="skip-hints">Skip Hints</label>
+                <input class="form-check-input" type="checkbox" id="skip-hints" ng-model="formData.skipHints">
+            </div>
+
+            <!-- Phone Number Input (Centered) -->
+            <div class="mb-3">
+                <label for="phone" class="form-label">Account Phone</label>
+                <input type="tel" id="phone" class="form-control text-center" placeholder="+1234567890" ng-model="formData.phoneNumber">
+            </div>
+            <div id="sign-in-button" style="display:block"></div>
+            <button id="aaa" class="btn btn-outline-success bg-secondary" ng-click="signinWithPhone()"><i class="fa fa-phone"></i></button>
+            <!-- Image with Absolute Positioned Edit Button -->
+            <div class="image-container img justify-content-center mx-auto">
+                <img src="images/default-user.png" class="absolute img-fluid rounded-circle" alt="Profile Image" ng-if="!userImage">
+                <img src="{{dataImage}}" class="img-fluid rounded-circle" alt="Profile Image" ng-if="userImage">
+                <cl-upload zombo="mandaFile" class="w-100 btn btn-outline-success" ng-if="1" id="rootid" file-input="file" on-change="readFile()"></cl-upload>
+                <button class="btn align-items-left btn-primary edit-button" ng-click="main.send()">SEND</button>{{sent}}
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function onloadCallback(){
+        console.log('rendered')
+    }
+</script>
+
+<!-- Bootstrap 5.2 JS ^^^ -->
+    <div class="flex justify-between w-full">
+        <button type="submit" class="mb-4 inline-flex items-center px-4 py-2 bg-indigo-500 text-white rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+        Validate
+        </button>
+        <span ng-if="show_message_saved" class="text-success ml-4 mt-2">ALL changes saved.</span>
+    </div>
+</form>
+</div>

@@ -1,0 +1,110 @@
+
+<style>
+    .pinned-top {
+        top:45vh;
+    }
+    .input-image{
+        max-height:45px;
+    }
+    .send-image {
+    }
+    a{
+        text-decoration: none;
+    }
+
+    .news-ticker-container {
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      width: 100%;
+      border: 1px solid #ccc;
+      height: 35px; /* Adjust height as needed */
+      display: flex;
+      align-items: end;
+    }
+    .news-ticker {
+      display: flex;
+      white-space: nowrap;
+      animation: scroll 0s linear infinite; /* Placeholder to ensure smooth initial setup */
+    }
+    .news-ticker-item {
+      margin-right: 30px; /* Adjust spacing as needed */
+      color:#444;
+      z-index:-1000;
+    }
+    .animate-ping{
+        transition:linear ease-in-out
+    }
+    .animate-pulse{
+    
+      top:135px;
+
+      width:600px;
+      height:auto;
+    }
+    canvas {
+      overflow-x:auto;
+      background-color: #ddd;
+    }
+    .custom-bide{
+      position:absolute;
+      bottom:0;
+      right:0;
+    }
+    .loader > img {
+      width:42px;
+      height:auto;
+    }
+   
+</style>
+<div class="container mx-auto pinned-top">
+
+
+</div>
+<div class="text-light"> {{ready}}</div>
+<div class="input-group">
+    
+    <div>
+        <upload-file  class="text-dark text-truncate btn btn-primary btn-file col-2" ng-if="3" id="rootid" file-input="file" on-change="readFile()"></upload-file>
+        
+    </div>
+    <input type="text" class="form-control" ng-model="textInput" placeholder="[void] chiedo...">
+    <input type="text" placeholder="ask anything" ng-model="main.prompt" ng-keypress ng-change="keypressAndSubmit($event)">
+    
+   
+   
+    <!-- <img class="img-fluid" src="images/button-paper-plane.webp"> -->
+    <button type="button" class="btn btn-close text-light" ng-show="textInput" ng-click="textInput = null"><i class="fa fa-close"></i></button>
+    <button type="button" class="btn btn-primary" ng-click="toggleDrop()" id="play" ng-click="update_view += ' '"> OPEN {{update_view}}</button>
+
+
+  <div class="absolute right-0 mt-2 w-48 bg-white border rounded-lg shadow-lg " ng-if="true">
+    <select class="block appearance-none w-full bg-white border border-gray-400 text-gray-700 py-3 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500" ng-model="transcribe_model">
+        <option value="whisper-1" default>whisper 1</option>
+        <option value="gpt-4o-transcribe">gpt-4o-transcribe</option>
+    </select>
+  </div>
+  <div class="container mx-auto pinned-top bg-gray-200 border p-4">
+    <!-- Add some content to check visibility -->
+    <p>Trans: {{response}}</p>
+  </div>
+  <div class="flex flex-row h-screen mt-2">
+    <!-- Vertical Button Column -->
+    <div class="flex flex-col items-left justify-content-start text-white">
+      <button ng-click="click('START_RECORDING')" class="btn btn-outline-primary  bg-blue-500 text-white font-bold mb-2 rounded hover:bg-blue-700"><i class="fa fa-microphone text-light"> Create</i></button>
+      <button ng-click="click('STOP')" class="btn btn-dark font-bold mb-2 rounded hover:bg-yellow-700"><i class="text-primary fa fa-square "> STOP</i></button>
+    </div>
+    <div class="loader" ng-if="elaborating"><img class="img img-fluid" src="images/loading-circle.gif"></div>
+  </div>
+
+  
+  <!-- <img class="send-image img-fluid" src="images/paper-plane.png" alt="Send message" /> -->
+  <!-- section fuck -->
+   <div class=" d-flex flex-row">
+    <div class="fixed-bottom my-2 mx-5 float-right">
+      
+      <canvas audio-display="[0,1,2,3]" width="viewport.width" height="viewport 60% "></canvas>
+      <bottoni class=" col-sm-2 custom-bide" />
+    </div>
+  </div>
+  

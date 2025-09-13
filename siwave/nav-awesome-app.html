@@ -1,0 +1,32 @@
+<style>
+    .visible{
+    display:block;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #fff;
+  box-shadow: 0 2px x4px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  min-width: 100%;
+}
+
+</style>
+<div class="d-flex flex-row w-100 text-sm-right bg-info" style="height:35px;" >
+    <div class="col-8 navbar-brand text-light">
+    </div>
+    <!-- style like a nav link -->
+    <div class="nav-item dropdown ">
+    <a class="nav-link dropdown dropdown-toggle" style="margin-top:0px;"  ng-click="isVisible = !isVisible" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><img class="img-fluid col-6" src="images/dollar_coins.png">    
+    </a><span class="caret"></span>
+    <div class="dropdown-menu" ng-class="{'visible': isVisible}"  aria-labelledby="navbarDropdown">
+        <div class="dropdown-item" ng-click="click('profile')"><i class="fa fa-sign-out"></i> ME</div>
+        <div class="dropdown-item" ng-click="click('setting')"><i class="fa fa-cog"></i> Settings</div>
+        <div class="dropdown-divider"></div>
+        <a class="dropdown-item" href="#"><i class="fa fa-letter-box"></i>support</a>
+    </div>
+    </div>
+</div> 

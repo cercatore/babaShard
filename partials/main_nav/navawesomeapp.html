@@ -1,0 +1,80 @@
+<style>
+    .visible{
+    display:block;
+}
+
+.dropdown-menu {
+    overflow:auto;
+    right:30px;
+  transform: translateX(100%) 0.9s easein infinite;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  min-width: 100%;
+}
+.color_red{
+    color:orange;
+}
+.small_icon{
+    height:25px;
+}
+.img {
+  height:auto;
+  z-index: -999;
+  overflow: hidden;
+}
+.navbar{
+    z-index:1;
+}
+.navbar-brand img{
+    height:42px;
+}
+.gold {color:#fbfb8a}
+.img-thumbnail{
+    height:auto;
+    width:42px
+}
+
+</style>
+<link href="/css/tailwind.min.css"  rel="stylesheet">
+<link href="tailwind/css/animations.css"  rel="stylesheet">
+
+
+    <div class="fixed-top d-flex justify-content-between align-items-center">
+        <!-- Left: Ellipsis menu button -->
+        <a href="#tailwind" class="btn btn-light me-2" >
+            <i class="fa fa-ellipsis-h"></i>
+        </a>
+        
+        <!-- Right: Profile dropdown -->
+        <div class="relative" ng-init="userPrint='/images/zzz-sleeping.gif'">
+            <!-- Dropdown Toggle Button -->
+            <button class="flex items-center" ng-click="isVisible = !isVisible">
+                <img class="img-thumbnail w-10 h-10 rounded-full border border-gray-300" ng-src="{{ userPrint }}" alt="User Avatar">
+            </button>
+           <div 
+                class="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg py-2" 
+                ng-show="isVisible" style="z-index:1000"
+            >
+                <button class="block px-4 py-2 text-gray-700 hover:bg-gray-100 w-full text-left" ng-click="click('profile')">
+                    <i class="fa fa-sign-out mr-2"></i> Sign out
+                </button>
+                <button class="block px-4 py-2 text-gray-700 hover:bg-gray-100 w-full text-left" ng-click="click('setting')">
+                    <i class="fa fa-cog mr-2"></i> Settings
+                </button>
+                <div class="border-t my-1"></div>
+                <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 w-full text-left">
+                    <i class="fa fa-letter-box mr-2"></i> Support
+                </a>
+            </div>
+        </div>
+        
+        
+    
+        <!-- Mobile-only image (hidden on desktop) -->
+        <div ng-if="false" class="img-nav nav-item d-flex d-md-none navbar-brand shot-grow-tickle" ng-click="$element.addClass('show-grow-ticker')">
+            <img class="img-thumbnail" src="images/free-red-gift-box.png" alt="Mobile Image">
+        </div>
+    </div>
+    
+</div>

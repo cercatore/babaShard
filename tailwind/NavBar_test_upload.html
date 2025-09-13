@@ -1,0 +1,159 @@
+<link rel="stylesheet" href="tailwind/css/tailwind.min.css">
+<style>
+.close {
+  width: 10%;
+  transition: width 0.6s ease-in-out; /* Add a smooth transition */
+}
+.cassetto.ng-enter {
+        -webkit-animation: 0.6 cassetto_slide ease-in-out;
+        animation: 0.6s cassetto_slide;
+    }
+    @keyframes cassetto_slide {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+        }
+      to {
+        transform: translateX( 0);
+      }
+    }
+.cassetto.ng-leave{
+  animation: .6s cassetto_slide reverse;
+}
+</style>
+
+
+<link href="tailwind/css/animations.css"  rel="stylesheet">
+
+<div class="drawer">
+  <input id="drawer-toggle" hidden type="checkbox" class="drawer-toggle" ng-model="drawerla">
+
+  <div class="drawer-content">
+    <nav class="flex items-center justify-between w-full py-4 bg-gray-900 text-white">
+      <div ng-if="!funnyAnimate" ng-click="main.animate()" class="flex items-center mr-4">
+        <img src="/images/zastar.png" alt="DW logo" class="shot-grow-tickle img-fluid col-2 h-8 w-8 mr-2">
+        <a href="#" class="text-xl font-bold shot-grow-tickle">DGPT ++</a>
+      </div>
+
+      <div class="flex items-center">
+        <a href="#" class="text-white col-2 h-8 w-8 mr-2 rounded hover:bg-gray-700"><img class="img-thumbnail " src="images/coins_crop.gif"></a>
+        <div class="dropdown">
+          <button class="p-2 rounded text-white dropdown-toggle rounded hover:bg-gray-700" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+            Model
+          </button>
+          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+            <li><a class="dropdown-item" href="#">Action</a></li>
+            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li><a class="dropdown-item" href="#">Something else here</a></li>
+          </ul>
+        </div>
+        <label for="drawer-toggle" class="text-white p-2 rounded hover:bg-gray-700" aria-controls="drawer">
+          <i class="fa-solid fa-history"></i>
+        </label>
+      </div>
+    </nav>
+
+  
+
+  
+</div>
+<div class="container bg-light">
+  <form ng-submit="sendForm()" name="myForm">
+  <div class="h4 mb-4">ADVANCED</div>
+  <div class="flex flex-col">
+    <div class="mb-4">
+      <label for="system_exploit" class="block text-sm font-medium text-gray-700">system_exploit</label>
+      <input type="text" name="system_exploit" ng-model="formData.system_exploit" ng-blur="blurForm($event)" placeholder="system_exploit" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm rounded-md border border-gray-300 px-3 py-2">
+    </div>
+    <section>Core GPT params<small>(dont change if not sure)</small>
+    <div class="mb-4">
+      <label for="temperature" class="block text-sm font-medium text-gray-700">temperature</label>
+      <input type="number" name="temperature" ng-model="formData.temperature" ng-blur="blurForm($event)" placeholder="temperature" min="0" max="1.0" step="0.05" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm rounded-md border border-gray-300 px-3 py-2">
+      <span class="text-danger" style="align-items: center" ng-if="formData.error">Error: max value 1.2</span>
+    </div>
+    <div class="mb-4">
+      <label for="top_P">TOP_P</label><small>(core <i class="fa fa-info-circle"></i>)</small>
+      <input type="number" name="top_p" ng-model="formData.top_p" ng-blur="blurForm($event)" placeholder="top_p" min="0" max="1.0" step="0.05" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm rounded-md border border-gray-300 px-3 py-2">
+    </div>
+    <div class="mb-4">
+      <label for="myForm.presets">prE</label>
+      <select class="form-select" name="myForm.presets" ng-model="formData.gpt_preset">
+        <option value=0>cold: gpt more precise </option>
+        <option value=1>mite: gpt more average </option>
+        <option value=2>warm: gpt more creativ </option>
+        
+      </select>
+    </div>
+    </section>
+    <div class="mb-4">
+      <label for="displayName" class="block text-sm font-medium text-gray-700">display name</label>
+      <input type="text" name="displayName" ng-model="formData.displayName" ng-blur="blurForm($event)" value="1234" placeholder="display name" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm rounded-md border border-gray-300 px-3 py-2" required>
+      <span class="text-danger" ng-if="formData.errorDisplayName">Name: cannot be this</span>
+    </div>
+    
+    <div class="mb-4">
+      <label for="myToggle" class="block text-sm">Disable Hints</label>
+      <input type="checkbox" id="myToggle" ng-model="toggle_hint" data-toggle="toggle" data-on="Enabled" data-off="Disabled">
+      
+    </div>
+    <script>
+      $(document).ready(function() {
+        $('#myToggle').bootstrapToggle();
+      });
+    </script>
+    
+   
+  </div>
+
+  <div class="flex justify-between w-full">
+    <button type="submit" class="mb-4 inline-flex items-center px-4 py-2 bg-indigo-500 text-white rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+      Validate
+    </button>
+    <span ng-if="show_message_saved" class="text-success ml-4 mt-2">ALL changes saved.</span>
+  </div>
+  
+</form>
+</div>
+
+ 
+
+<!-- drawer init and toggle -->
+<!-- button open drawer. funzione:open() -->
+
+<!-- drawer component -->
+ <div id="drawer" ng-if="drawerla" class="cassetto w-100 overflow-auto bg-gray-400 text-dark text-sm font-medium shadow-lg absolute top-0 left-0 z-10" tabindex="-1" aria-labelledby="drawer-label">
+    
+    <div class="flex">
+    <button type="button"  class="items-center py-4 px-6">
+      <span class="cursor-pointer">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7h18V6H3v2zm4 8h14v-2H7v2zm0 4h14v-2H7v2z" />
+        </svg>
+      </span>
+      <span class="text-xl" ng-click="main.reload()"><i class="fa fa-history" > Chats</i></span>
+    </button>
+    </div>
+    <div class="flex w-100 justify-between">
+      <button type="button" class="ml-auto text-white rounded-0 bg-dark p-2" >
+        <label for="drawer-toggle" aria-controls="drawer"><i class="fa">X</i></label>
+      </button>
+    </div>
+    
+    <ul class="py-4 px-6 h-100" id="drawer-contents" drawer-items items="listLocal">
+      <!-- chat content here -->
+    </ul>
+    Recents(Yester)
+    <ul class="py-4 px-6 h-100" id="drawer-contents" drawer-items items="listBefore">
+      <!-- chat content here -->
+    </ul>
+    
+    <!-- footer -->
+    <div class="fixed-bottom"> 
+      <a href="#" class="block px-4 py-2 transition duration-150 ease-in-out"><i class="fa-solid fa-rocket"></i> Home</a>
+      <a href="#home" class=" right-0 p-2 rounded-full bg-gray-800 text-white hover:bg-gray-700">
+        <i class="fa-solid fa-gear"> SET</i></a>
+      
+      
+    </div>
+  </div>
+ 

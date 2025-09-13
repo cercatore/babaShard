@@ -1,0 +1,104 @@
+<style>
+    .animate-slideleft{
+            box-shadow: 10px 0 10px grey;
+    }
+    .custom-trasp{
+        background-color:#aa000000;
+        position:absolute;   
+    }
+    .slide.ng-enter{
+        -webkit-animation: tinywalk 600ms ease-in;
+        animation: tinywalk 600ms ease-in;
+      }
+    .slide.ng-leave{
+        -webkit-animation: tinywalk 600ms ease-in reverse;
+        animation: tinywalk 600ms ease-in reverse;
+    }
+    .thumb-class{
+        width:auto;
+        height:35px;
+    }
+    @keyframes tinywalk {
+            0%{ transform: translate(100%);opacity:0;}
+
+            100%{ transform: translate(0);opacity:1}
+        }
+    .coins_amount {
+        display: flex; 
+        align-items: flex-end;
+    }
+
+.visible{
+    display:block;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  min-width: 100%;
+}
+</style>
+<div ng-if="0" class="d-flex flex-row w-100 text-sm-right bg-info" style="height:35px;" >
+    <div class="col-8 navbar-brand text-light">
+    </div>
+    <!-- style like a nav link -->
+    <div class="nav-item dropdown ">
+    <a class="nav-link dropdown dropdown-toggle" style="margin-top:0px;"  ng-click="isVisible = !isVisible" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><img class="img-fluid col-6" src="images/dollar_coins.png">    
+    </a><span class="caret"></span>
+    <div class="dropdown-menu" ng-class="{'visible': isVisible}"  aria-labelledby="navbarDropdown">
+        <div class="dropdown-item" ng-click="click('profile')"><i class="fa fa-sign-out"></i> ME</div>
+        <div class="dropdown-item" ng-click="click('setting')"><i class="fa fa-cog"></i> Settings</div>
+        <div class="dropdown-divider"></div>
+        <a class="dropdown-item" href="#"><i class="fa fa-letter-box"></i>support</a>
+    </div>
+    </div>
+</div> 
+<div class="p-1">
+<a class="btn btn-outline-primary"      href="#vision"><i class="fa-solid fa-thumbs-up"></i></a>
+<a class="btn btn-outline-primary mr-2" href="#tailwind"><i class="fa-solid fa-gear"></i></a>
+</div>
+<div class="more options usage p-1 bg-light d-flex flex-row overflow-auto">More Options (explore?)
+    <a class="btn btn-outline-primary"><img class="img-thumbnail thumb-class" src="images/data_analyzer.png">Data Analyze</a>
+    <a class="btn btn-outline-dark rounded-full"><i class="fa-solid fa-code">         Batch Coder</i></a>
+    <a class="btn btn-outline-danger text-primary"><img class="img-thumbnail thumb-class" src="images/image_other_options.png"> Generate</a>
+</div>  
+<div class="w-100">
+    <div class="d-flex float flex-row">
+        <div class="pull-right">
+            <img class="img-fluid col-6" ng-src="{{userdropshit}}">
+        </div>
+    </div>
+    
+    <iframe class="bg-secondary" src="http://172.234.108.222:5173" style="width:100%;height:100vh"  height="100vh" frameBorder="0" unsafe-eval>
+    </iframe>
+
+        <div class="row col-12">
+        <div class="col-8 col-sm-4 pull-left">
+            <button class="btn btn-default" ng-click="activate = !activate">X close</button>
+        </div>
+        <div ng-if="activate" class="slide col-4 col-sm-8 fixed-top p-2 mb-5 bg-dark border-1 rounded shadow animate-slideleft ">
+            <!-- you coins {{totalCoins}}<img class="col-4 img-fluid" src="images/dollar_coins.png"> -->
+            <div class="col-4"></div>
+            <div ng-if="!user_premium" class="coins_amount col-6" > <div>you coins {{coinsAmount}}</div><div class="col-4"></div><img class="img-thumbnail col-8" src="images/coins.jpg" > </div>
+            
+                                    <!-- TODO trovare un modo di passare <UserId -->
+            <a href="{{aizaa_premium}}userId={{user.email}}" class="text-primary">Go Premium 
+            </a>
+            <form action="https://doggawho.pythonanywhere.com/generate_product_urls" method="post" class="text-primary">
+                <input type="hidden" name="user_id" value="{{ userId }}">
+                <button class="btn btn-secondary" type="submit">Go Premium</button>
+              </form>
+            <a href="/#/callback" class="text-sm-center text-light"> 
+              <small><i class="fa fa-paper-plane "> or continue as free</i></small></a>
+              <small class="text-light">{{user.displayName}}</small>
+        </div>
+            <!-- <h4 >model : {{model }}</h4> -->
+            
+    </div>
+   
+</div>

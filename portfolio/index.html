@@ -1,0 +1,44 @@
+<style>
+    img {
+        height:auto;
+    }
+</style>
+<div class="d-flex flex-row text-sm-right bg-info" style="height:35px;" >
+    <div class="col-8 navbar-brand text-light">
+    </div>
+    <!-- style like a nav link -->
+    <div class="nav-item dropdown ">
+    <a class="nav-link dropdown dropdown-toggle" style="margin-top:0px;"  ng-click="isVisible = !isVisible" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><img class="img-fluid col-6" src="images/dollar_coins.png">    
+    </a><span class="caret"></span>
+    <div class="dropdown-menu" ng-class="{'visible': isVisible}"  aria-labelledby="navbarDropdown">
+        <div class="dropdown-item" ng-click="click('profile')"><i class="fa fa-sign-out"></i> ME</div>
+        <div class="dropdown-item" ng-click="click('setting')"><i class="fa fa-cog"></i> Settings</div>
+        <div class="dropdown-divider"></div>
+        <a class="dropdown-item" href="#"><i class="fa fa-letter-box"></i>support</a>
+    </div>
+    </div>
+</div> 
+<i>
+    <h4 class="text-light p-2">Claudio Bagnato Portfolio</h4>
+</i>
+<div class="container mt-5">
+    <div class="card card-body col-12">
+        <figure class="figure">
+            <img class="img-fluid"
+                src="images/promo_shop_work3b.png"
+                alt="lebecom art s.r.l creative"
+                >
+        </figure>
+    </div>
+    <div class="card card-body col-12">
+        <figure class="figure">
+            <img class="img-fluid"
+                src="images/promotion_mat_youtube.png"
+                alt="lebecom art s.r.l creative"
+                >
+        </figure>
+    </div>
+
+
+
+</div>

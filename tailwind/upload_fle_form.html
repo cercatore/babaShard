@@ -1,0 +1,27 @@
+
+<div class="card card-body mt-2 mx-2 text-light bg-dark">
+    <h1>Upload a File</h1>
+        <form id="myform" action="http://localhost:8000/upload" method="post" enctype="multipart/form-data">
+            <label for="fileUpload">Select a file:</label>
+            <input type="file" id="fileUpload" name="files" accept=".txt,.pdf,.jpg,.jpeg,.png,.svg">
+            <br>
+            <button class="btn btn-secondary mx-auto" type="submit">Upload <i class="fa fa-upload"></i></button>
+        </form>
+  </div>
+  <script>
+       let form = document.getElementById('myform')
+       
+       form.addEventListener('submit', event =>{
+          event.preventDefault();
+  
+          fileInput = document.getElementById('fileUpload');
+  
+          if (!fileInput.files.length ){
+            alert( ' please select a file for upload')
+          }
+          form.submit();
+   
+       })
+  </script>
+  
+  

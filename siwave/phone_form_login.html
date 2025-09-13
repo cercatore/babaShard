@@ -1,0 +1,16 @@
+<div class="container mt-5">
+    <span class="dropdown">
+      <input type="text" class="form-control w-50 dropdown-toggle" placeholder="Start typing..."
+             ng-model="searchText"  ng-keyup="filterPrefixes(searchText, $event)"  ng-change autocomplete="off"
+             data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        
+             <a class="dropdown-item bg-white p-4" href="#" ng-repeat="prefix in filteredPrefixes">{{ prefix }}</a>
+        
+    </span>
+    <input class="form-control w-50" type="number" placeholder="mobile phone" ng-model="phonenumber">
+    <h4 class="text-center text-primary bg-white">{{phonenumber}}</h4>
+    <span class="p-1" some-buttons-line>
+      <!-- <p ng-transclude>Some ramdom text test go grab  a cup of coffee</p> -->
+    </span>
+  </div>
+  

@@ -1,0 +1,33 @@
+<link href="tailwind/css/tailwind.min.css" rel="stylesheet">
+<div class="relative">
+    <input type="text"
+           class="w-full p-2 pr-10 border border-gray-500 rounded-xl"
+           placeholder="Search..."
+           ng-model="searchText"
+           ng-change
+           ng-keypress="keyDown($event)"
+           />
+
+  
+    <!-- Loader inside input, anchored right -->
+    <span class="absolute top-1/2 right-2 transform -translate-y-1/2 opacity-70" ng-if="loading">
+      <img class="w-5 h-5" src="images/loading-circle.gif" alt="Loading...">
+    </span>
+  </div>
+  <!-- Dropdown list -->
+
+  <ul 
+    class="absolute z-10 w-full bg-gray-800 rounded shadow-lg mt-1 dropdown text-light"
+    ng-if="dropdownOpen">
+    <li 
+      class="px-4 py-2.5 hover:bg-blue-500 text-white cursor-pointer"
+      ng-repeat="text in results track by $index"
+      ng-click="chooseChatConversationById(opt.id)">
+      {{ text.match }}
+    </li>
+  </ul>
+
+  <div class="text-light" copy-text>
+    this text shoudl be copied
+  </div>
+

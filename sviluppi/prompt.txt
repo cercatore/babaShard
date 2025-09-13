@@ -1,0 +1,36 @@
+vorrei che incapusili questocodice in un angularjs1. service.
+db = firebase.firestore()
+$scope.setOncePremium = () => {
+        db.collection('users').doc ( $scope.user.uid)
+            .set({ premium:true, createdUtc:new Date().getTime()})
+        console.log(`user: ${$rootScope.user?.email}- on date ${new Date()}` )
+    }
+    function comparaDate(c1,d2, quanto){
+        
+            let diffMinutes =  (Math.abs( d2 - c1) / (60 * 1000)); // no per mille
+            console.log(diffMinutes);
+                return diffMinutes > quanto;
+            
+    }
+    $scope.checkAcnt$Expired = async () => {
+        db.collection('users').doc($scope.user.uid)
+            .get()
+            .then( docSnap => {
+                
+                console.log(docSnap.data().createdUtc)
+                const createdDate = parseInt("" + docSnap.data().createdUtc) 
+                const dateMat = new Date().getTime()    
+                isExpired = comparaDate (createdDate, dateMat, 1) //minuti
+                console.log("expired? " + isExpired)
+            })
+            .catch( error => console.error(error))
+        
+        // qui devo comparare la data createdData con dateMat------
+    }
+    
+istruzioni:
+service deve esporre
+service.setOncePremium
+service.checkAcntExpired return variable boolean
+
+non usare await async

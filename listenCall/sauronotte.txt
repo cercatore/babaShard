@@ -1,0 +1,5 @@
+write a n autocomptete input text. when the user start print the digits it automatic dropdown from a static array of prefixes
+
+
+write a js that use this code https://www.npmjs.com/package/angular-libphonenumber
+I have a input text ng-model="phoneNumber"> and i wanna to putput in {{output}} the two information: isValid and outputPhoneNumber

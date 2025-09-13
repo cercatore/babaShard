@@ -1,0 +1,36 @@
+.message-box.ng-enter {
+    -webkit-animation: 0.7 show_message ease-out;
+    animation: 1.7s show_message;
+}
+.message-box.ng-leave{
+    -webkit-animation: 0.7 show_message ease-out reverse;
+    animation: 1.7s show_message reverse
+}
+
+@keyframes show_message {
+from {
+    transform: translateY(50px);
+    opacity: 0;
+    }
+}
+.cursore-blink {
+line-height: 17px;
+margin-left: 3px;
+animation: blink 0.8s infinite;
+width: 7px;
+height: 15px;
+}
+
+@keyframes blink {
+0% {
+    background: #ffffff00;
+}
+
+50% {
+    background: white;
+}
+
+100% {
+    background: #ffffff00;
+}
+}

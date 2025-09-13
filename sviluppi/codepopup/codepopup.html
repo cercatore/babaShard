@@ -1,0 +1,72 @@
+
+<style>
+
+.chrome-popup-menu {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8); /* ✅ Slight transparency */
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 5px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+    opacity: 0; /* Hidden initially */
+    transform: scale(0.95);
+    -webkit-backdrop-filter: blur(8px); /* ✅ WebKit support */
+    backdrop-filter: blur(8px); /* ✅ Standard */
+    transition: opacity 1.6s ease, transform 0.4s ease;
+}
+
+  .chrome-popup-menu.show {
+    opacity: 1; /* Fade in */
+    transform: scale(1);
+  }
+  
+  .chrome-popup-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .chrome-popup-menu li {
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  
+  .chrome-popup-menu li:hover {
+    background: #f0f0f0;
+  }
+  .show {}
+</style>  
+<h1 class="h1">
+  <i>LOREM IPSUM BLABLALOREM IPSUM <br/puploa>BLABLA
+</h1>
+<div class="text-light">
+<div ng-bind-html="content_html"></div>
+<button ng-click="invokeFunction()">Render Dynamic HTML</button>
+    <div id="content-container" style="border:1px solid #ccc; padding:10px; margin-top:10px;">
+        <p>Click the button to insert new content here.</p>
+    </div>
+<code class="w-100 overflow-auto p-5" popup-code-menu>
+    <pre>
+    SAMPLE CODE CODEPOPUP MENU
+    controller:"checkerController"
+  })
+  .when ('/suca', {
+    templateUrl:"tailwind/paywall.html",
+    controller:"gitterCtrl as main"
+  })
+  .when ('/dash_message', {
+    templateUrl:"siwave/dashboard.html",
+    controller:"goCtrl as main"
+  })
+  .when ('/popup' , {
+    templateUrl:'sviluppi/codepopup/codepopup.html',
+    controller:'uploadCtrl as main'
+  })
+  
+  .otherwise({
+    redirectTo:"/popup"
+  })
+    </pre>>
+    
+</code>

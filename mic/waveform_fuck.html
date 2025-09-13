@@ -1,0 +1,27 @@
+    
+    <h2>Registratore Audio Gestito da micCtrl</h2>
+
+    <!-- La direttiva del registratore con il suo ID univoco -->
+    <ng-audio-recorder id="myRecorder" audio-model="recordedAudio" convert-mp3="true">
+        <!-- Puoi ancora avere dei bottoni qui dentro se vuoi -->
+        <p>Stato: <span ng-if="recorder.isRecording">Registrando...</span><span ng-if="!recorder.isRecording">Inattivo</span></p>
+    </ng-audio-recorder>
+    
+    <hr>
+    
+    <h3>Controlli Personalizzati da micCtrl</h3>
+    <p>Questi bottoni sono gestiti dalla logica di `micCtrl`.</p>
+    
+    <button ng-click="startRecording()" ng-disabled="!recorderReady">
+        Avvia Registrazione (da micCtrl)
+    </button>
+    
+    <button ng-click="stopRecording()" ng-disabled="!recorderReady">
+        Ferma Registrazione (da micCtrl)
+    </button>
+    
+    <div ng-if="recordedAudio">
+        <h4>Audio Registrato:</h4>
+        <audio ng-src="{{audioUrl}}" controls></audio>
+    </div>
+

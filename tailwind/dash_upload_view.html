@@ -1,0 +1,42 @@
+<!--<link href="tailwind/css/tailwind.min.css" rel="stylesheet" >
+<link href="tailwind/css/animations.css"  rel="stylesheet">-->
+<style>
+    img {
+        width:80vw;
+        height:auto
+    }
+</style>
+
+<div class="flex items-center mx-auto gap-2 p-4 bg-gray-100 rounded-lg w-full max-w-xl">
+    <!-- Bottone Upload -->
+    <button class="rounded-xl bg-blue-500 text-white p-3 flex items-center justify-center shadow-md hover:bg-blue-600">
+        <cl-upload zombo="mandaFile" class="col-4" ng-if="1" id="rootid" file-input="file" on-change="readFile()"></cl-upload>
+    </button>
+    
+    <!-- Input Text -->
+    <textarea ng-model="message" type="text" rows="3" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Type something...">
+    </textarea>
+    <!-- Bottone Send -->
+    <button ng-click="generate('message')" class="bg-green-500 text-white px-4 py-2 rounded-lg shadow-md hover:bg-green-600">
+        <i class="fa-solid fa-paper-plane text-2xl"></i>
+    </button>
+    
+</div>
+   
+<flex-upload-files file-list="testFileList"></flex-upload-files>
+<!-- MAin content body -->
+<div class="container relative">
+    <span class="absolute top-0 left-1/2 transform -translate-x-1/2" ng-if="false">
+      <img class="w-20 h-auto rounded-full" src="images/loading-circle.gif" alt="Loading...">
+    </span>
+    layout_xml
+  </div>
+  
+<div class="loader" ng-if="elaborating"><img class="img img-fluid" src="images/loading-circle.gif"></div>
+<span ng-click="buttonClick()"><span class="text-2xl">+</span><i class="fa fa-image text-dark" ng-if="!zio"></i></span>
+
+<div ng-if="fileUrl" class="fixed-bottom w-100 h-10 bg-light text-center">{{fileUrl}}</div>
+<div id="play" class="h-10 w-full btn fixed-bottom fixed-right" ng-click="blabla != blabla"><span class="text-truncate">filename:{{popFileName}} data:{{contentBase64}} {{blabla}}</span></div>
+<footer-message ng-if="show_log"><button href='#' class="btn btn-primary" ng-click="show_error != show_error">premium</button>
+    <button href='#' class="btn btn-outline-secondary" ng-click="mostraNumeroLista()">compara</button>
+</footer-message>

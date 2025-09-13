@@ -1,0 +1,192 @@
+<link href="/tailwind/css/tailwind.min.css" rel="stylesheet">
+<link href="/tailwind/css/animations.css"   rel="stylesheet">
+
+<style>
+  img {
+    width: 20px;
+    height: auto;
+  }
+  .collapse-grow-anim.ng-enter {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+/* Stato finale dopo enter */
+.collapse-grow-anim.ng-enter-active {
+  max-height: 500px;
+  opacity: 1;
+  transition: max-height 1.4s ease-out, opacity 1.3s ease-out;
+}
+
+/* Stato iniziale di leave (quando inizia a uscire) */
+.collapse-grow-anim.ng-leave {
+  max-height: 500px;
+  opacity: 1;
+  overflow: hidden;
+}
+
+/* Stato finale dopo leave */
+.collapse-grow-anim.ng-leave-active {
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 1.4s ease-in, opacity 1.3s ease-in;
+}
+.elaborate {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: "Inter", sans-serif;
+    background: #fff;
+}
+
+.spotlight-text {
+    font: bold 3rem Inter,sans-serif;
+    background: linear-gradient(to right, #333 0%, #fff 50%, #333 100%);
+    background-size: 200%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color: transparent;
+    animation: spotlight 2s linear infinite;
+}
+
+@keyframes spotlight {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+}
+.message-box.ng-enter {
+    -webkit-animation: 0.7 show_message ease-out;
+    animation: 0.7s show_message;
+}
+.message-box.ng-leave{
+    -webkit-animation: 0.3 show_message ease-out reverse;
+    animation: 0.3s show_message reverse
+}
+
+@keyframes show_message {
+from {
+    transform: translateY(50px);
+    opacity: 0;
+    }
+}
+.cursore-blink {
+line-height: 17px;
+margin-left: 0px;
+animation: blink 0.8s infinite;
+width: 7px;
+height: 15px;
+}
+
+@keyframes blink {
+0% {
+    background: #ffffff00;
+}
+
+50% {
+    background: white;
+}
+
+100% {
+    background: #ffffff00;
+}
+}
+
+</style>
+
+<body class="bg-dark border-xl w-full h-full flex flex-col text-sm-center">
+  <!-- system exploit switch-->
+    <div class="spinner relative w-1/2 " ng-if="1" ng-init="dropdownOpen = false">
+  
+      <!-- Button to open dropdown -->
+      <a 
+        class="text-white bg-dark px-4 py-2 rounded w-full text-left focus:outline-none select"
+        ng-click="dropdownOpen = !dropdownOpen" href="">
+        {{ gemini_openai || 'Choose Model' }}
+        </a>
+    
+      <!-- Dropdown list with hint text-->
+      <ul 
+        class="absolute z-10 w-full bg-gray-800 rounded shadow-lg"
+        ng-if="dropdownOpen">
+        <li 
+          class="px-4 py-2.5 hover:bg-blue-500 text-white h-[28px] cursor-pointer"
+          ng-repeat="opt in options track by $index"
+          ng-click="selectProvider($index);this.click()">
+          {{ opt }}
+        </li>
+      </ul>
+    
+    </div>
+    
+
+<!-- Wrapper with flex column and full height -->
+<div class="flex flex-col h-screen w-full">
+  <!-- Main Content (70%) -->
+  <div class="overflow-y-auto flex-grow h-4/5 my-5 px-4 text-justify text-light relative">
+    <!-- Loader -->
+    <span class="absolute top-0 left-1/2 transform translate-x-1/2 opacity-50" ng-if="0">
+      <div class="loader" >
+        <img class="img img-fluid" src="images/loading-circle.gif">
+      </div>
+    </span>
+    
+    <div class="spotlight-text" ng-if="elaborating">
+      <small>Elaborating...</small>
+    </div>
+    {{layout_xml}}
+    <div class="cursore-blink"></div>
+  </div>
+
+  <!-- Bottom Block (30%) -->
+
+  <!-- Fixed Bottom Console -->
+  <div class="flex flex-col h-1/4 bottom-0 left-0 right-0 bg-grey-700 text-white p-4 shadow-lg bg-black-700 w-full rounded-t-2xl message-box ng-enter"> <!--style="animation-duration:1.5s">-->
+    <!-- Input Field -->
+    <flex-upload-files file-list="testFileList" showbutton="showbutton"></flex-upload-files>
+    <span class="text-danger"><small>{{gemini_error}}</small></span>
+    <input type="text" ng-model="message"
+      class="w-full py-2 px-3 mb-2 rounded-lg bg-transparent border border-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+      placeholder="Type something...">
+
+    <!-- Checkbox switches -->
+    <div class="flex items-center justify-between mb-2 text-sm gap-4">
+      <label><input type="checkbox" ng-model="useWeb" class="mr-1">Use Web</label>
+      <label><input type="checkbox" ng-model="reasoning" class="mr-1">Reason</label>
+      <label><input type="checkbox" ng-model="memory" class="mr-1">Memory</label>
+    </div>
+
+    <!-- Buttons Row -->
+    <div class="flex items-center justify-between gap-4">
+      <!-- Upload button -->
+      <span ng-click="buttonClick()" class="text-2xl flex items-center gap-1 cursor-pointer">
+        <cl-upload zombo="mandaFile" class="btn btn-outline-dark rounded-full" id="rootid" file-input="file"
+          on-change="readFile()"></cl-upload>
+      </span>
+
+      <!-- Think button -->
+      <span ng-click="think = 'think'"
+        class="btn btn-outline-dark rounded-full text-2xl hover:bg-blue-200">&#x1F913{{(think)?' ' + think : ''}}</span>
+
+      <!-- Send button -->
+      <button ng-click="generate()"
+        class="px-4 py-2 bg-transparent shadow-md btn btn-outline-dark rounded-full text-white">
+        <i class="fa-solid fa-paper-plane text-xl"></i>
+      </button>
+    </div>
+    <!-- loader for audio-->
+   <!-- Centered Page Loader (posizionato fuori dal flusso principale) -->
+    <!--<div class="fixed top-0 left-0 w-full h-full flex items-center justify-center z-50">
+      <img class="w-20 h-20" src="images/loading-circle.gif" alt="Loading">
+    </div>-->
+  </div>
+</div>
+  <!-- Floating Loading Spinner (optional/controlled with ng-if) -->
+  <div class="container relative">
+    
+  </div>
+
+  <!-- Main loader (only one now) -->
+  
+  <button id="play" ng-if="false" class="h-10 w-full btn fixed-bottom justify-items-start text-light" ng-click="showbutton = !showbutton;mostraNumeroLista()">showbutton: {{showbutton}} filename:{{popFileName}} <span> data:{{contentBase64}} {{blabla}}</span></button>
+
+</body>

@@ -1,0 +1,39 @@
+ <div class="news-ticker-container bg-light border-0" news-ticker>
+    <span class="position-absolute h-100 float text-light bg-dark " style="z-index:1"><i class="fa-solid fa-fire"> ULTIME PERCIO</i></span>
+    <div class="news-ticker d-flex flex-row">
+      <a href="" class="news-ticker-item">Ci sono i delfini volanti!</a>
+      <a href="" class="news-ticker-item">IO SONO GIORGIA!</a>
+      <a href="" class="news-ticker-item">Lollo ferma il treno dei giocatori Mbappe incazzato</a>
+      <a href="" class="news-ticker-item">Berlusconi indagato per appalti in paradiso</a>
+      <a href="" class="news-ticker-item">San pietro versa le sue ceneri in terra, tocco terra e non gioco piu</a>
+      <div class="news-ticker-item">Text 6</div>
+      <div class="news-ticker-item">Text 7</div>
+      <div class="news-ticker-item">Text 8</div>
+      <div class="news-ticker-item">Text 9</div>
+      <div class="news-ticker-item">Text 10</div>
+    </div>
+  </div>
+
+  <script language
+   $scope.callback = ( dataFileBytes) => {
+        log("dentro callback")
+        log(dataFileBytes)
+        // chiamata header x-www-form-urlencoded
+        const formData = new URLSearchParams();
+        formData.append("&files", (dataFileBytes) ); // Assuming dataFileBytes is a string containing your data
+        let params = {
+            headers: {
+                'Content-Type': 'x-www-form-urlencoded'
+                }
+            }
+        $scope.result = "nope"
+        $http.post( ap, formData.toString(), params)
+            .then( success => {
+                $scope.result = "ok"
+                console.log(success)
+            })
+            .catch( error => console.log(error))
+        
+        
+    }
+  

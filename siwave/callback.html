@@ -1,0 +1,17 @@
+<h2>    {{req}}</h2>
+
+<div class="card card-body col-13 row p-4 bg-light">
+    <h3><i class="text-success">Done</i> your purchase will be valdate. dont panic</h3>
+    <br/>
+    <small class="text-primary">Please Redirect in {{ ii}} secs</small>
+    <button class="btn btn-default" ng-click="restorePurchase()" >Wait{{sum}}</button>
+    <pre>
+        {{ coins}} 
+    </pre>
+    <button class="btn btn-default" ng-click="givePremium(10)">Restore Credit</button>
+    <button class="btn btn-primary" ng-click="readCoins()">Read </button>
+    <button class="btn btn-primary" ng-click="consumeCoins()">Consume One</button>
+    <h2 class="text-primary mt-2">{{coins}}</h2>
+
+    <button classs="btn btn-warning" ng-click="fire()"><div class="fa yellow fa-fire"></div></button>
+</div>

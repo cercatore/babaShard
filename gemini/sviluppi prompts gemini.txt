@@ -1,0 +1,6 @@
+help me with layout ...
+.....
+
+<div class="loader" ng-if="elaborating"><img class="img img-fluid" src="images/loading-circle.gif"></div>
+the ordered layout must be gone and the main_content
+ layout should not overlap the console that is have the mandafile and send call function. keep angular 1.x specification. the main console should also have three checkox switch: "use web","reason" and another one to add "memory"

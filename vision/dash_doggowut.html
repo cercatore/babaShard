@@ -1,0 +1,153 @@
+<head>
+    <meta charset="UTF-8">
+  </head>
+  <link href="vision/css/vision_styles.css"  rel="stylesheet">
+<link href="/vision/css/consolas.css" rel="stylesheet">
+<!-- <link href="/§vision/css/consolas.css" rel="stylesheet"> -->
+<style>
+    .overlay_attach_things {
+        position:absolute;
+        left:0;top:0;
+        text-align:center;
+        vertical-align: middle;
+    }
+    .align-items-center {
+        display: flex; 
+        align-items: center;  /*Aligns vertically center */
+        justify-content: center; /*Aligns horizontally center */
+    }
+    .boxed-right {
+        right:0px;
+    }
+    .right-justified {
+    text-align: right;
+    word-break: break-word;
+    overflow:hidden;
+    }
+    img {
+        height:40px;
+        width:auto;
+    }
+    .color-selected{
+        color:#07c007
+    }
+    /* Custom Theme for highlight.js */
+    .img {
+        width:42px;
+        height:auto;
+    }
+    
+    .cust-overflow {
+        height:100vh;
+    }
+    .gold {color:#fbfb8a}
+
+    .btn-warning{
+        background-color: #fbfb8a;
+    }
+   
+
+/* Style for the options to ensure they fit the dark theme */
+.form-select option {
+    background-color: #343a40; /* Dark background for options */
+    color: #f8f9fa; /* Light text for options */
+}
+</style>
+
+  
+<div class="row fixed-right mb-1 panel" ng-init="init_anything()">
+            <!-- Center: Select Model dropdown -->
+            <div class="ro
+            w col-12">
+            <div class="col-4"></div>
+            <div class="text-center col-4 mx-auto d-flex align-items-center mt-5">
+                <select ng-model="selected_model" class="bg-dark form-select border-none w-40 bg-transparent text-light me-2" ng-click="show_premium()">
+                    <option value="llama">llama free tier</option>
+                    <option value="gpt-4-turbo">gpt-4-turbo</option>
+                    <option value="gpt-4o">gpt-4 omnia</option>
+                    <option value="o1-mini">o1</option>
+                    <option value="gpt-bro">gpt-bro</option>
+                </select>
+                <img class="img-fluid" style="width:30px" src="images/ai-icon.png" alt="icon">
+            </div>
+            <div class="col-4"></div>
+            </div>
+            
+            
+    
+    <div class="col-md-4 col-sm-4"></div>
+    <!-- <button class="col-md-4 btn btn-primary-outline" ng-click="toggleError()">Message</button> -->
+    <div class="col-md-4 col-sm-3"> </div>
+    <div class="col-md-2 col-sm-3 right-justified" ><h2 class="text-light" ng-if="show_credit">99.5¢</h2></div>
+</div>
+<div class="col-12 mx-auto">
+<div class="d-flex flex-row justify-content-end align-items-center" ng-if="0">
+    <i class="gold position-absolute start-0 ms-1" ng-if="superuser">premium</i>
+    <i class="mx-1 gold">{{model_act}}</i>
+    <a href="{{aizaa_premium}}userId={{user.email}}" class="mr-1 ml-1"><img class="img-thumbnail img rounded-2xl" src="images/coins_crop.gif"></a>
+    
+    
+</div>
+
+<a href="#suca" class="picker fixed-bottom col-2 fixed-right" ><img class="img "src="images/dollar_coins.png"></a>
+<div class="form-check form-switch bg-light">
+    <input class="form-check-input" type="checkbox" id="flexSwitchCheckDefault">
+    <label class="form-check-label" for="flexSwitchCheckDefault">Use Web</label>
+  </div>
+<!-- added check switch-->  
+<div class="input-group">
+    <span class="col-2">
+        <img ng-if="user" class="img-fuild rounded-circle img" src="{{userPrint}}">
+        <div ng-if="!user"><a href="#home" class="text-light" style="text-decoration:none">Signin</a></div>
+        
+    </span>
+    <span class="col-8" style="position:relative">
+        <textarea class="form-control" rows="1" type="text" placeholder="type" ng-model="ticker_prompt" ng-keypress="onKey($event)" ng-change></textarea>
+        <a href="" class="float-left ml-1 overlay_attach_things  text-secondary" ng-click="alert('clicked upload image')"><i class="fa fa-paperclip"></i></a>
+    </span>
+    <span class="input-group-append col-2">
+        <a href="" ng-click="sendVision(datab64Image)" disabled="{{loading}}">
+            <img class="img-fluid img-thumbnail" style="width:40px;height:auto;" src="images/paper-plane.png" alt="Search icon">
+        </a>
+    </span>
+    </div>
+</div>
+<div class="card card-body text-light bg-dark mx-2 mt-2" style="height:80vh;">
+    <span class="button_send bg-light position-absolute" ng-if="loading">
+      <img class="img-thumbnail" src="images/letter_sent_6060.png">
+    </span>
+
+    
+    <div class="cust-overflow" append-button tickerprompt="{{ticker_prompt}}">
+      <!-- Content to be copied goes here -->
+    </div>
+    
+    <span class="p-0" span-buttons-line>
+      <!-- The "Copy" button and other buttons are now inline in this `span` -->
+      <i ng-if="copied" class="fa fa-clipboard text-success"> Copied!</i>
+    </span>
+  </div>
+  
+<!-- ng-error -->
+<!-- OLD fileupload <zio-upload  class="col-4 text-dark" file-input="file" on-change="readFile()"></zio-upload> -->
+    
+<div
+    class="fixed-bottom message-box box-error text-danger bg-light p-2 w-100 text-center"
+    style="height:auto"
+    ng-if="show_error"
+>
+    <!-- Inner container to stack elements vertically -->
+    <div class="d-inline-flex flex-column align-items-center">
+        <!-- Image on top -->
+        <img class="img-thumbnail" style="width:30px;" src="images/img_warning.png">
+        
+        <!-- Text below the image -->
+        <span>{{errorFiles}}</span>
+    </div>
+</div>
+
+
+
+
+
+

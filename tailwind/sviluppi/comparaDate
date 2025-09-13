@@ -1,0 +1,20 @@
+ho due metodi per creare e leggere date in un db.
+verfica che non ci siano errori e completa la comparazione 
+result = true se la differenza delle due date e < di 5 minuti
+
+    $scope.setDumbPremium = () => {
+        db.collection('users').doc ( $scope.user.uid)
+            .set({ premium:true, createdUtc:new Date().getTime()})
+        console.log(`user: ${$rootScope.user?.email}- on date ${new Date()}` )
+    }
+    $scope.checkExpired = async () => {
+        await db.collection('users').where ($scope.user.uid, '==', 'AAAAAAAA')
+            .get()
+            .then( docSnap => {
+                console.log(docSnap.data().createdUtc)
+                createdDate = docSnap.data().createdUtc 
+            });    
+        isExpired
+        const dateMat = new Date().getTime()
+        // qui devo comparare la data createdData con dateMat------
+    }

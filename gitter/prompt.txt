@@ -1,0 +1,4 @@
+using bootstrap create a angular directive that draws a input box this way:
+
+to the aligned right there is a "send" button with boostrap
+to the left of this there is a close button that appears when ng-model="text-input" is not null

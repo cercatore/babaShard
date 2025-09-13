@@ -1,0 +1,41 @@
+<link href="tailwind/css/tailwind.min.css" rel="stylesheet">
+<link href="tailwind/css/animations.css"   rel="stylesheet">
+<style>
+    img {
+        width:80vw;
+        height:auto
+    }
+</style>
+<body class="bg-secondary w-full h-full flex flex-col text-sm-center">
+     <!-- Main content area -->
+     <div class="h-full flex-1 overflow-y-auto mx-4 text-justify px-4 text-light">
+        {{lorem_ipsum}} Lorem ipsum odor amet, consectetuer adipiscing elit. Tellus praesent iaculis sed luctus tellus morbi posuere. Nam mauris magna aliquet potenti porttitor cras; pharetra vulputate fermentum. Proin torquent litora hendrerit sociosqu posuere enim. Quam ante pellentesque ullamcorper sollicitudin quis non mollis. Vulputate elit vehicula dictum ac imperdiet neque. Sociosqu pellentesque proin scelerisque venenatis dapibus ad. Himenaeos donec fringilla rutrum ac scelerisque integer condimentum. Dignissim tempus pharetra sit praesent sociosqu lacinia ultrices. Morbi sapien vivamus convallis magna vivamus venenatis. Odio hac ridiculus fam
+    </div>
+    
+    <!-- Spazio bianco sotto il contenuto -->
+    <div class="h-1/5 bg-white w-full"></div> 
+    
+    
+<div class="h-1/5 fixed-bottom my-2 flex flex-col mx-2 gap-2 p-2 bg-secondary rounded-2xl w-full max-w-xl text-white">
+    <!-- Prima riga: Input Text -->
+    <input type="text" class="py-2 bg-transparent border-none rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-full" placeholder="Type something...">
+    
+    <!-- Seconda riga: Bottone Click e Bottone Send -->
+    <div ng-init="think = 0" class="flex items-center justify-between w-full">
+        <span ng-click="buttonClick()" class="text-2xl flex items-center gap-1 cursor-pointer">
+            <cl-upload zombo="mandaFile"  class="btn btn-outline-dark rounded-full" id="rootid" file-input="file" on-change="readFile()"></cl-upload>
+        </span>
+        <span ng-click="think = 'think'" class="btn btn-outline-dark  rounded-full text-2xl hover:bg-blue-200">&#x1F913{{(think)?&nbsp;" " +think:""}}</span>
+        <button ng-click="send()" class="bg-transparent px-4 py-2  shadow-md btn btn-outline-dark rounded-full">
+            <i class="fa-solid fa-paper-plane text-xl"></i>
+        </button>
+    </div>
+</div>
+<!-- ordered layout-->
+ <div class="w-full flex-col h-screen">
+    <div class="flex-1 bg-blue-50 margin-bottom-16">
+        AAA layout
+    </div>
+    <div class="main_console h-1/5 bg-green-600 fixed bottom-0"></div>
+ </div>
+</body>

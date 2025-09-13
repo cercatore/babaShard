@@ -1,0 +1,21 @@
+okay tu hai questo codice  processor.disconnect();
+  micStream.disconnect();
+  let audioContext = processor.context;
+
+  let length = leftChannel.reduce((acc, curr) => acc + curr.length, 0);
+  let pcmData = mergeBuffers(leftChannel, length);
+  let int16Data = floatTo16BitPCM(pcmData);
+  let mp3Blob = encodeMp3(int16Data, audioContext.sampleRate);
+
+  // Calcola la durata
+  let durationSeconds = pcmData.length / audioContext.sampleRate;
+
+  // Encoding in base64
+  const arrayBuffer = await mp3Blob.arrayBuffer();
+  const base64 = btoa(String.fromCharCode(...new Uint8Array(arrayBuffer)));
+
+  // Invia al backend
+  const postData = {
+    mp3blob: base64,
+    duration: durationSeconds,
+  }; che ha i dati raw. adesso ignora tutta la post stuff. voglio che use trhe web audio apio decode tjhe wav into an audioBugffer, from loimk it into an analyserNode to retireve timedomain data waveform sampoeks. then create a cusrtom angularjs directive that handles this data use the link function to manage an html canvas tag to draw the data in frequency domain, okay?

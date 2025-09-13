@@ -1,0 +1,11 @@
+i have an element this way
+
+<div class="card card-body text-light bg-dark mx-2 mt-2" style="height:80vh;">
+<div class="overflow-auto mx-2" >
+        <div ng-bind-html="response_html"></div>
+    </div>
+</div>
+
+in angular1.X wanna have a directive to the root of the element that append a button to it.
+the fucnton button: on click, console.log( root_element)
+dont use jquery, use just angular element or suitable code.

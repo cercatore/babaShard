@@ -1,0 +1,89 @@
+.directive('audioVisualizer22', function () {
+  return {
+    scope: {
+      blob: '='
+    },//
+    restrict: 'A',
+    link: function (scope, element) {
+      function generateSawtoothAudio(audioCtx, frequency = 440, duration = 2) {
+        return 0;
+        const sampleRate = audioCtx.sampleRate;
+        const frameCount = sampleRate * duration;
+        const buffer = audioCtx.createBuffer(1, frameCount, sampleRate);
+        const data = buffer.getChannelData(0);
+
+        for (let i = 0; i < frameCount; i++) {
+          // Sawtooth wave: ramp from -1 to +1 over each period
+          const t = i / sampleRate;
+          const saw = 2 * (t * frequency - Math.floor(t * frequency + 0.5));
+          data[i] = saw;
+        }
+
+        return buffer;
+      }
+      const canvas = element[0];
+      const ctx = canvas.getContext('2d');
+      canvas.width = 256;
+      canvas.height = 200;
+
+      // Setup AudioContext
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      const audioCtx = new AudioContext({ sampleRate: 16000 });
+      console.log("received io blob: " + scope.blob?.length )
+      scope.$watch('blob', async function (blob) {
+        if (!blob) return;
+        const audioBuffer = generateSawtoothAudio(audioCtx, 220, 2); // 220Hz, 4 secondi
+
+        const source = audioCtx.createBufferSource();
+        source.buffer = audioBuffer;
+
+        const analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        
+        source.connect(analyser);
+        analyser.connect(audioCtx.destination);
+
+        source.start();
+
+        const bufferLength = analyser.frequencyBinCount;
+        const dataArray = new Uint8Array(bufferLength);
+
+
+
+        function draw() {
+          requestAnimationFrame(draw);
+          analyser.getByteFrequencyData(dataArray)
+
+          ctx.fillStyle = 'black';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = 'lime';
+          ctx.beginPath();
+
+          let sliceWidth = canvas.width / bufferLength;
+          let x = 0;
+
+          for (let i = 0; i < bufferLength; i++) {
+            let v = dataArray[i] / 128.0;
+            let y = -(v * canvas.height) /4  + canvas.height / 2 ;
+
+            if (i === 0) {
+              ctx.moveTo(x, y);
+            } else {
+              ctx.lineTo(x, y);
+            }
+
+            x += sliceWidth;
+          }
+
+          ctx.lineTo(canvas.width, canvas.height / 2);
+          ctx.stroke();
+        }
+          draw();
+        
+      });
+    }
+  };
+});
+ HO QUESTA DIRETTIVA. IL CANVAS HA WIDTH=width. vogllio che trovi la duration usando lamejs del input src audio. poi fai questo. aggiungi un mousevent al canvas

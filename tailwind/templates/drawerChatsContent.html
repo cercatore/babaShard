@@ -1,0 +1,14 @@
+<li class="text-gray-300 hover:text-white hover:bg-gray-700" ng-repeat="item in items">
+    <div class="flex items-center justify-between w-full">
+        <a href="" ng-click="loadConve(item._id)" class="block px-1 py-2 transition duration-150 ease-in-out" ng-init="item.showRemoveButtons = false">
+            <span class="truncate">{{item.summarize ? item.summarize : item.prompt}}</span>
+        </a>
+        <span ng-if="!item.showRemoveButtons" class=" p-2 text-danger fa fa-trash" ng-click="toggleRemoveButtons(item)"></span>
+    </div>
+        <span ng-if="item.showRemoveButtons" class="bla p-2 bg-gray-800 text-white rounded-0 z-11">
+        <button class="fa fa-close" ng-click="cancelRemove(item)">Cancel</button>
+        <button class="fa fa-check" ng-click="confirmDelete(item)">Confirm</button>
+        </span>
+        <i class="p-2 text-success fade" ng-if="item.deleted">deleted.</i>
+        <!--<span class="absolute right-0 p-1">{{item.createdUtc}}</span>-->
+    </li>

@@ -1,0 +1,36 @@
+import requests
+import time
+
+# Configura le parole chiave per il monitoraggio
+keywords = ["crack", "game", "pirated", "serial", "key"]
+
+# Funzione per monitorare Pastebin
+def monitor_pastebin():
+    # URL dell'API di Pastebin per ottenere i paste recenti
+    url = "https://pastebin.com/api/api_post.php"
+    api_key = "YOUR_API_KEY"
+    user_key = "YOUR_USER_KEY"  # Ottenuto tramite login
+
+    # Fai una richiesta GET per ottenere i paste pubblici
+    response = requests.get(f"https://pastebin.com/api/api_post.php?api_dev_key={api_key}&api_user_key={user_key}&api_option=list")
+    
+    if response.status_code == 200:
+        pastes = response.json()
+        
+        for paste in pastes:
+            # Controlla se il paste contiene una delle parole chiave
+            if any(keyword in paste["content"].lower() for keyword in keywords):
+                print(f"Found a relevant paste: {paste['title']}")
+                print(f"Link: {paste['url']}")
+    else:
+        print("Errore nel recuperare i paste")
+
+# Funzione per eseguire il monitoraggio ogni X secondi
+def run_monitoring():
+    while True:
+        monitor_pastebin()
+        # Aspetta 300 secondi (5 minuti) prima di fare un'altra richiesta
+        time.sleep(300)
+
+if __name__ == "__main__":
+    run_monitoring()

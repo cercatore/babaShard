@@ -1,0 +1,149 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+  td {
+    /* display: block;
+    overflow:auto; */
+  }
+  .pinned-top {
+    position:absolute;
+    right:0;
+    height:100%;
+  }
+  @keyframes rotating {
+    from {
+      -webkit-transform: rotate(0deg);
+    }
+    to {
+      -webkit-transform: rotate(360deg);
+    }
+  }
+  .rotating {
+  -webkit-animation: rotating 2s linear infinite;
+  animation: rotating 2s linear infinite;
+}
+  @keyframes dissolve-down {
+      
+  }
+  a:link {
+  color: red;
+}
+  .rosso{color: red;}
+
+/* visited link */
+a:visited {
+  color: green;
+}
+
+/* mouse over link */
+a:hover {
+  color: hotpink;
+}
+
+/* selected link */
+a:active {
+  color: blue;
+}
+span > img {
+  height:30px;
+}
+
+  .dissolve-down {
+    -webkit-animation: dissolve-down 1s linear;
+  }
+  .fucker_image {
+    max-height:45px;
+    overflow-y: hidden;
+    
+  }
+</style>
+<div class="" ng-if="false">
+  <div type="file" my-directive="handleFileSelected()" value="output"></div>
+    <p>Selected file: {{ selectedFile.name }}</p>
+  <a class="btn btn-default mb-2" ng-click="createFile()">+ File</a>
+  <!-- TODO row -->
+  
+</div>
+<div class="fixed-bottom bg-light" style="height:60px">
+  <figure class="figure col-4 pinned-top col-2" >
+    <img src="images/blue_eyes_ai_alias.png" class="fucker_image my-1 figure-img rounded-circle" alt="Image caption">
+    <figcaption class="figure-caption"></figcaption>
+  </figure>
+  <zio-upload  class="col-12 text-dark text-truncate btn btn-primary btn-file col-8" ng-if="3" id="rootid" file-input="file" on-change="readFile()">UPLOAD</zio-upload><div class="col-4">
+  </div>
+</div>
+<div highlight items="files"></div>
+<!-- <h2 class="text-light">files : {{out_path}}</h2>   -->
+
+<div class="input-group w-100" ng-init="working = 0">
+  <input type="text" class="form-control col-6" placeholder="[vuoto]chiedi qualcosa" ng-model="ticker_message">
+  <span class="input-group col-sm-6 bg-light row" >
+    <span ng-if="ticker_message"  ng-click="clear()" class="col-4 mx-2"><img class="img-thumbnail col-2" src="images/message-close.png"></span>
+    <span ng-if="ticker_message" ng-click="runAwaitJug(ticker_message)" class="col-4 mx-2"><img class="img-fluid img-thumbnail col-2" src="images/button-paper-plane.webp" alt="Search icon"></span>
+  </span>
+  
+  <span ng-if="working" class="input-group-append col-2 bg-light">
+    <img class="img-fluid rotating" src="images/loading_roate.png">
+  </span>
+</div>
+files: {{files}}
+<div ng-if=0>
+<pre class="text-light col-12">{{htreads}}</pre>
+<pre class="text-light col-12">{{assistants}}</pre>
+</div>
+<div class="bg-success">
+  <shot-message items="messages"></shot-message>
+</div>
+
+<button class="btn btn-default" ng-click="addFile()">bla</button>
+
+
+<div class="table-responsive oggetto-schish-down">
+  <table class="table table-light col-12">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>fileId</th>
+        <th>Filename</th>
+        <th>&</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr ng-repeat="file in files track by $index">
+      <td class="col-2"><button class="btn btn-outline-primary" ng-click="attachFile(file.fileId)" >action + {{$index+1}}</button></td>
+      <td><span class="col-4 text-truncate" style="overflow:auto">{{file.filename}}</span></td>
+      <td class="col-4">{{file.fileId}}<a class="btn btn-default" ng-click="sendFileRequest(file.id)"></a></td>
+      <td>@</td>
+      </tr>
+    </tbody>
+  </table>
+  
+</div>
+<div class="ng-error text-primary bg-light p-2 w-100">&nbsp{{errorFiles}}</div>
+<i class="text-danger">{{error}}\</i>
+<button class="mb-2" ng-click="showTable = !showTable">Blobs</button>
+<button class="mb-2" ng-click="createAssistant()">Create Job</button>
+<button class="mb-2" ng-click="_runAssistant()">Create Run</button>
+<div class="mt-2">
+  <a class="btn btn-outline-primary" ng-click="testFiles()">add FILES</a>
+</div>
+  <table class="mt-2 table table-light col-12" ng-if="showTable">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>asstId</th>
+        <th>price(USD)</th>
+        <th>attach</th>
+        
+      </tr>
+    </thead>
+    <tbody>
+      <tr ng-repeat="assistant in assistants track by $index">
+        <td>{{$index + 1}}</td>
+        <td>{{assistant.id}}</td>
+        <td>{{job.price}}<button ng-click="deleteJob($index)" class="fa fa-close"></button></td>
+        <td highlight items="assistant.attachements"></td>
+        
+      </tr>
+    </tbody>
+  </table>
+</div>

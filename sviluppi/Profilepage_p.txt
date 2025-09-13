@@ -1,0 +1,4 @@
+crrate a nice html page chge deve avere questicampi: header page edit profile fai tu. riga sotto: una check box switch che deve dire: "enter or button to Invio". seconda linea: skip_hints checkbx switch. terza linea: account phone. tipo phonenumber. terza 
+
+terza linea. fai tu lo spacing: al centro una immagine di 1/3 row.
+questa immagine deve avere in coordinate assolute un altro bottone in basso a sinistra EDIT
